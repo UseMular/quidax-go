@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/2HgO/quidax-go/errors"
 	"github.com/2HgO/quidax-go/services"
@@ -35,6 +36,13 @@ func (ws *walletHandler) ServeHttp(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/v1/users/{user_id}/wallets/{currency}/addresses", ws.middlewares.AttachValidateAccessToken(ws.FetchPaymentAddresses))
 }
 
+func fetchAddress() string {
+	if time.Now().Second() % 2 == 0 {
+		return "foobar"
+	}
+	return "0xknkwei445eknennr493n2errerml34e3223233rdvrer000"
+}
+
 func (ws *walletHandler) FetchPaymentAddress(w http.ResponseWriter, r *http.Request) {
 	walletRes, err := ws.walletService.FetchUserWallet(r.Context(), &requests.FetchUserWalletRequest{UserID: r.PathValue("user_id"), Currency: r.PathValue("currency")})
 	if err != nil {
@@ -49,10 +57,10 @@ func (ws *walletHandler) FetchPaymentAddress(w http.ResponseWriter, r *http.Requ
 			"id":              wallet.ID,
 			"reference":       wallet.ID,
 			"currency":        wallet.Currency,
-			"address":         "",
+			"address":         fetchAddress(),
 			"destination_tag": "deposit_not_supported",
 			"total_payments":  "0",
-			"network":         "",
+			"network":         "bep20",
 		},
 	})
 }
@@ -72,7 +80,7 @@ func (ws *walletHandler) FetchPaymentAddresses(w http.ResponseWriter, r *http.Re
 				"id":              wallet.ID,
 				"reference":       wallet.ID,
 				"currency":        wallet.Currency,
-				"address":         "foobar",
+				"address":         fetchAddress(),
 				"destination_tag": "deposit_not_supported",
 				"total_payments":  "0",
 				"network":         "bep20",
@@ -121,10 +129,10 @@ func (ws *walletHandler) FetchWalletAddress(w http.ResponseWriter, r *http.Reque
 			"id":              wallet.ID,
 			"reference":       wallet.ID,
 			"currency":        wallet.Currency,
-			"address":         "foobar",
+			"address":         fetchAddress(),
 			"destination_tag": "",
 			"total_payments":  "0",
-			"network":         "",
+			"network":         "bep20",
 		},
 	})
 }
