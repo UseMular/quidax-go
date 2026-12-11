@@ -40,8 +40,8 @@ func (i *instantSwapHandler) ServeHttp(mux *http.ServeMux) {
 			markets[k+j] = map[string]any{
 				"ticker": map[string]any{
 					"open": fmt.Sprintf("%f", services.Rates[k][j]),
-					"buy":  fmt.Sprintf("%f", services.Rates[k][j]),
-					"sell": fmt.Sprintf("%f", services.Rates[j][k]),
+					"buy":  services.Rates[k][j],
+					"sell": services.Rates[j][k],
 				},
 				"market": k + j,
 			}
