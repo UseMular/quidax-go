@@ -49,7 +49,7 @@ func (i *instantSwapHandler) ServeHttp(mux *http.ServeMux) {
 	}
 	mux.HandleFunc("GET /api/v1/markets/tickers/{market}", i.middlewares.AttachValidateAccessToken(func(w http.ResponseWriter, r *http.Request) {
 		utils.JSON(w, 200, map[string]any{
-			"data": markets[r.PathValue("market")],
+			"data": map[string]any{r.PathValue("market"): markets[r.PathValue("market")]},
 		})
 	}))
 	mux.HandleFunc("POST /api/v1/users/{user_id}/swap_quotation/{quotation_id}/confirm", i.middlewares.AttachValidateAccessToken(i.ConfirmInstantSwap))
